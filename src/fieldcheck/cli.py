@@ -17,6 +17,20 @@ logger = logging.getLogger(__name__)
 
 
 def main(argv=None):
+    """Run the fieldcheck command-line interface.
+
+    Parses command-line arguments, reads a reflectance CSV file, computes
+    NDVI values and their summary, and writes a JSON report with provenance
+    information.
+
+    Args:
+        argv (list[str] | None): Optional list of command-line arguments.
+            Defaults to ``None``, which uses ``sys.argv[1:]``.
+
+    Returns:
+        int: Exit status code: ``0`` on success, ``2`` on input or
+        processing errors.
+    """
     parser = argparse.ArgumentParser(
         description="Summarize synthetic reflectance CSV")
     parser.add_argument("input", type=Path)

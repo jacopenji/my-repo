@@ -6,7 +6,20 @@ import numpy as np
 
 
 def ndvi_value(red, nir, quality):
-    """Lab 2: extract the script's calculation for one observation."""
+    """Calculate the NDVI value for a single observation.
+
+    Args:
+        red (float): Red reflectance value, expected in the range [0, 1].
+        nir (float): Near-infrared reflectance value, expected in the range
+            [0, 1].
+        quality (int): Quality flag; a value of 1 marks the observation as
+            invalid.
+
+    Returns:
+        float: The normalized difference vegetation index computed as
+        ``(nir - red) / (nir + red)``, or ``float('nan')`` when the
+        observation is invalid.
+    """
     # Move the calculation from archive/analysis.py here; return its value.
     # Preserve its existing numerical behavior for now, including its defects.
 
@@ -25,7 +38,23 @@ def ndvi_value(red, nir, quality):
 
 
 def ndvi(red, nir, quality):
-    """Supplied wrapper: apply the scalar function to equally shaped 1-D inputs."""
+    """Apply the scalar NDVI calculation to equally shaped 1-D inputs.
+
+    Args:
+        red (array-like): One-dimensional sequence of red reflectance values.
+        nir (array-like): One-dimensional sequence of near-infrared
+            reflectance values, with the same shape as ``red``.
+        quality (array-like): One-dimensional sequence of quality flags, with
+            the same shape as ``red``.
+
+    Returns:
+        numpy.ndarray: A 1-D float array of NDVI values, one per input
+        observation.
+
+    Raises:
+        ValueError: If ``red``, ``nir``, and ``quality`` are not equally
+            shaped 1-D arrays.
+    """
     red = np.asarray(red, dtype=float)
     nir = np.asarray(nir, dtype=float)
     quality = np.asarray(quality)
@@ -39,7 +68,23 @@ def ndvi(red, nir, quality):
 
 
 def summarize(values):
-    """Lab 2: extract the script's filtering, counting, and mean calculation."""
+    """Summarize a sequence of NDVI values.
+
+    Filters out non-finite values and computes the total count, the number
+    of valid values, and the mean of the valid values.
+
+    Args:
+        values (array-like): One-dimensional sequence of numeric values.
+
+    Returns:
+        dict: A dictionary with the keys ``n_total`` (total number of input
+        values), ``n_valid`` (number of finite values), and ``mean_ndvi``
+        (mean of the finite values, or ``None`` when there are no valid
+        values).
+
+    Raises:
+        ValueError: If ``values`` is not one-dimensional.
+    """
     values = np.asarray(values, dtype=float)
     if values.ndim != 1:
         raise ValueError("values must be 1-D")

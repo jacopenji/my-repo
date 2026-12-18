@@ -31,9 +31,12 @@ Automatic documentation, should be run after every commit. Special trigger to tr
 
 Linters scan SC for various issues that are not runtime issues, like syntax erros or unused import (they are called static checks, they do not need the code to be run)
 
-Test coverage. Some pro. like to put badge 70 % 80 % test coverage.
+Test coverage. Some projects like to put badge 70 % 80 % test coverage.
 
 How does this work in practice? After a trigger, docker container is initiated.
 
-Popular linter is _russ_.
+Popular linter is _russ_:
 
+` uv run --locked ruff format --check `
+
+Docstrings: NumPy format e.g., through pdoc
