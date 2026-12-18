@@ -10,10 +10,14 @@ def ndvi_value(red, nir, quality):
     # Move the calculation from archive/analysis.py here; return its value.
     # Preserve its existing numerical behavior for now, including its defects.
 
-    if red + nir == 0:
+    if quality == 1 or \
+            red + nir <= 0 or \
+            red < 0 or red > 1 or \
+            nir < 0 or nir > 1:
         value = float("nan")
     else:
         value = (nir - red) / (nir + red)
+    print("in core", value)
     return value
 
     raise NotImplementedError(
