@@ -1,6 +1,7 @@
 import csv
 import json
 import math
+from src.fieldcheck import ndvi
 
 f = open("data/tiny.csv")
 rows = list(csv.DictReader(f))
@@ -11,13 +12,7 @@ for row in rows:
     nir = float(row["nir"])
     quality = int(row["quality"])
 
-    if red + nir <= 0 or\
-            quality == 1 or \
-            red < 0.0 or red > 1 or\
-            nir < 0.0 or nir > 1:
-        value = float("nan")
-    else:
-        value = (nir - red) / (nir + red)
+    value = ndvi(red, nir, quality)
     values.append(value)
 
     print(row["id"], value)

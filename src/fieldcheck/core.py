@@ -49,7 +49,7 @@ def summarize(values):
         if math.isfinite(value):
             valid_values.append(value)
 
-    n = sum(value != 0 for value in valid_values)
+    n = sum(value != float("nan") for value in valid_values)
     mean = sum(valid_values) / len(valid_values)
 
     dict = {

@@ -1,3 +1,8 @@
+## Day 1
+In src/fieldcheck/core.py, place breakpoint() in summarize just before the calculation of its count. Run the same command. Use l to see nearby code, p with your variable names to inspect the values, and n to step through the calculation. Record an observation that explains the mismatch. Continue with c. Debugger commands belong at (Pdb), not in the shell.
+
+Print logging information through cli.py, logger.info() etc.
+
 ## Day 2
 
 ### Testing
@@ -17,3 +22,5 @@
 ```
 Advanced topic, just know that it exists. **MagicMock**
 Sometimes your functins rely on random numbers. You can not test against not det. behav. function. Solution is setting the seed to value before testing not det. functions. You should not have stoc. code in your testing. DO not rely on ranges, ranges are very weak (?)
+
+Running automated CI/CD runners, deidcated server for CI/CD pipelines. Much simpler to do that on GitLab.
