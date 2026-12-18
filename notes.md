@@ -24,3 +24,16 @@ Advanced topic, just know that it exists. **MagicMock**
 Sometimes your functins rely on random numbers. You can not test against not det. behav. function. Solution is setting the seed to value before testing not det. functions. You should not have stoc. code in your testing. DO not rely on ranges, ranges are very weak (?)
 
 Running automated CI/CD runners, deidcated server for CI/CD pipelines. Much simpler to do that on GitLab.
+
+Tests should be run after every commit. Automitc test runs rely on CI/CD pipelines. They comprehend two parts. 1. TRIGGER: ... 2. ...
+
+Automatic documentation, should be run after every commit. Special trigger to trigger something else on a release base.
+
+Linters scan SC for various issues that are not runtime issues, like syntax erros or unused import (they are called static checks, they do not need the code to be run)
+
+Test coverage. Some pro. like to put badge 70 % 80 % test coverage.
+
+How does this work in practice? After a trigger, docker container is initiated.
+
+Popular linter is _russ_.
+
