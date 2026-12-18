@@ -54,7 +54,7 @@ def main(argv=None):
         report["versions"] = {
             "python": platform.python_version(),
             "numpy": np.__version__,
-            "fieldcheck": version("fieldcheck-workshop"),
+            "fieldcheck": version("20261218-fieldcheck-workshop-dlr-workshop"),
         }
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text("{}".format(
