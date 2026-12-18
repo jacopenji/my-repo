@@ -12,4 +12,4 @@ jobs:
           version: "0.13.7"
           python-version: "3.12"
       - run: >-
-        uv run --locked pytest -q
+          uv run --locked pytest -q
