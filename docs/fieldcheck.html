@@ -76,21 +76,52 @@ fieldcheck    </h1>
     </div>
     <a class="headerlink" href="#ndvi"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="ndvi-41"><a href="#ndvi-41"><span class="linenos">41</span></a><span class="k">def</span><span class="w"> </span><span class="nf">ndvi</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">nir</span><span class="p">,</span> <span class="n">quality</span><span class="p">):</span>
-</span><span id="ndvi-42"><a href="#ndvi-42"><span class="linenos">42</span></a><span class="w">    </span><span class="sd">"""Supplied wrapper: apply the scalar function to equally shaped 1-D inputs."""</span>
-</span><span id="ndvi-43"><a href="#ndvi-43"><span class="linenos">43</span></a>    <span class="n">red</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-</span><span id="ndvi-44"><a href="#ndvi-44"><span class="linenos">44</span></a>    <span class="n">nir</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nir</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-</span><span id="ndvi-45"><a href="#ndvi-45"><span class="linenos">45</span></a>    <span class="n">quality</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">quality</span><span class="p">)</span>
-</span><span id="ndvi-46"><a href="#ndvi-46"><span class="linenos">46</span></a>    <span class="k">if</span> <span class="n">red</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">nir</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">red</span><span class="o">.</span><span class="n">shape</span> <span class="ow">or</span> <span class="n">quality</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">red</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
-</span><span id="ndvi-47"><a href="#ndvi-47"><span class="linenos">47</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-</span><span id="ndvi-48"><a href="#ndvi-48"><span class="linenos">48</span></a>            <span class="s2">"red, nir, and quality must be equally shaped 1-D arrays"</span><span class="p">)</span>
-</span><span id="ndvi-49"><a href="#ndvi-49"><span class="linenos">49</span></a>    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="ndvi-50"><a href="#ndvi-50"><span class="linenos">50</span></a>    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">red</span><span class="p">)):</span>
-</span><span id="ndvi-51"><a href="#ndvi-51"><span class="linenos">51</span></a>        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ndvi_value</span><span class="p">(</span><span class="n">red</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">nir</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">quality</span><span class="p">[</span><span class="n">index</span><span class="p">]))</span>
-</span><span id="ndvi-52"><a href="#ndvi-52"><span class="linenos">52</span></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</span><span id="ndvi-42"><a href="#ndvi-42"><span class="linenos">42</span></a><span class="w">    </span><span class="sd">"""Apply the scalar NDVI calculation to equally shaped 1-D inputs.</span>
+</span><span id="ndvi-43"><a href="#ndvi-43"><span class="linenos">43</span></a>
+</span><span id="ndvi-44"><a href="#ndvi-44"><span class="linenos">44</span></a><span class="sd">    Args:</span>
+</span><span id="ndvi-45"><a href="#ndvi-45"><span class="linenos">45</span></a><span class="sd">        red (array-like): One-dimensional sequence of red reflectance values.</span>
+</span><span id="ndvi-46"><a href="#ndvi-46"><span class="linenos">46</span></a><span class="sd">        nir (array-like): One-dimensional sequence of near-infrared</span>
+</span><span id="ndvi-47"><a href="#ndvi-47"><span class="linenos">47</span></a><span class="sd">            reflectance values, with the same shape as ``red``.</span>
+</span><span id="ndvi-48"><a href="#ndvi-48"><span class="linenos">48</span></a><span class="sd">        quality (array-like): One-dimensional sequence of quality flags, with</span>
+</span><span id="ndvi-49"><a href="#ndvi-49"><span class="linenos">49</span></a><span class="sd">            the same shape as ``red``.</span>
+</span><span id="ndvi-50"><a href="#ndvi-50"><span class="linenos">50</span></a>
+</span><span id="ndvi-51"><a href="#ndvi-51"><span class="linenos">51</span></a><span class="sd">    Returns:</span>
+</span><span id="ndvi-52"><a href="#ndvi-52"><span class="linenos">52</span></a><span class="sd">        numpy.ndarray: A 1-D float array of NDVI values, one per input</span>
+</span><span id="ndvi-53"><a href="#ndvi-53"><span class="linenos">53</span></a><span class="sd">        observation.</span>
+</span><span id="ndvi-54"><a href="#ndvi-54"><span class="linenos">54</span></a>
+</span><span id="ndvi-55"><a href="#ndvi-55"><span class="linenos">55</span></a><span class="sd">    Raises:</span>
+</span><span id="ndvi-56"><a href="#ndvi-56"><span class="linenos">56</span></a><span class="sd">        ValueError: If ``red``, ``nir``, and ``quality`` are not equally</span>
+</span><span id="ndvi-57"><a href="#ndvi-57"><span class="linenos">57</span></a><span class="sd">            shaped 1-D arrays.</span>
+</span><span id="ndvi-58"><a href="#ndvi-58"><span class="linenos">58</span></a><span class="sd">    """</span>
+</span><span id="ndvi-59"><a href="#ndvi-59"><span class="linenos">59</span></a>    <span class="n">red</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</span><span id="ndvi-60"><a href="#ndvi-60"><span class="linenos">60</span></a>    <span class="n">nir</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nir</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</span><span id="ndvi-61"><a href="#ndvi-61"><span class="linenos">61</span></a>    <span class="n">quality</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">quality</span><span class="p">)</span>
+</span><span id="ndvi-62"><a href="#ndvi-62"><span class="linenos">62</span></a>    <span class="k">if</span> <span class="n">red</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">nir</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">red</span><span class="o">.</span><span class="n">shape</span> <span class="ow">or</span> <span class="n">quality</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">red</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+</span><span id="ndvi-63"><a href="#ndvi-63"><span class="linenos">63</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="ndvi-64"><a href="#ndvi-64"><span class="linenos">64</span></a>            <span class="s2">"red, nir, and quality must be equally shaped 1-D arrays"</span><span class="p">)</span>
+</span><span id="ndvi-65"><a href="#ndvi-65"><span class="linenos">65</span></a>    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="ndvi-66"><a href="#ndvi-66"><span class="linenos">66</span></a>    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">red</span><span class="p">)):</span>
+</span><span id="ndvi-67"><a href="#ndvi-67"><span class="linenos">67</span></a>        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ndvi_value</span><span class="p">(</span><span class="n">red</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">nir</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">quality</span><span class="p">[</span><span class="n">index</span><span class="p">]))</span>
+</span><span id="ndvi-68"><a href="#ndvi-68"><span class="linenos">68</span></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Supplied wrapper: apply the scalar function to equally shaped 1-D inputs.</p>
+            <div class="docstring"><p>Apply the scalar NDVI calculation to equally shaped 1-D inputs.</p>
+
+<p>Args:
+    red (array-like): One-dimensional sequence of red reflectance values.
+    nir (array-like): One-dimensional sequence of near-infrared
+        reflectance values, with the same shape as <code>red</code>.
+    quality (array-like): One-dimensional sequence of quality flags, with
+        the same shape as <code>red</code>.</p>
+
+<p>Returns:
+    numpy.ndarray: A 1-D float array of NDVI values, one per input
+    observation.</p>
+
+<p>Raises:
+    ValueError: If <code>red</code>, <code>nir</code>, and <code>quality</code> are not equally
+        shaped 1-D arrays.</p>
 </div>
 
 
@@ -167,49 +198,49 @@ fieldcheck    </h1>
 
     </div>
     <a class="headerlink" href="#summarize"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="summarize-55"><a href="#summarize-55"><span class="linenos">55</span></a><span class="k">def</span><span class="w"> </span><span class="nf">summarize</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
-</span><span id="summarize-56"><a href="#summarize-56"><span class="linenos">56</span></a><span class="w">    </span><span class="sd">"""Summarize a sequence of NDVI values.</span>
-</span><span id="summarize-57"><a href="#summarize-57"><span class="linenos">57</span></a>
-</span><span id="summarize-58"><a href="#summarize-58"><span class="linenos">58</span></a><span class="sd">    Filters out non-finite values and computes the total count, the number</span>
-</span><span id="summarize-59"><a href="#summarize-59"><span class="linenos">59</span></a><span class="sd">    of valid values, and the mean of the valid values.</span>
-</span><span id="summarize-60"><a href="#summarize-60"><span class="linenos">60</span></a>
-</span><span id="summarize-61"><a href="#summarize-61"><span class="linenos">61</span></a><span class="sd">    Args:</span>
-</span><span id="summarize-62"><a href="#summarize-62"><span class="linenos">62</span></a><span class="sd">        values (array-like): One-dimensional sequence of numeric values.</span>
-</span><span id="summarize-63"><a href="#summarize-63"><span class="linenos">63</span></a>
-</span><span id="summarize-64"><a href="#summarize-64"><span class="linenos">64</span></a><span class="sd">    Returns:</span>
-</span><span id="summarize-65"><a href="#summarize-65"><span class="linenos">65</span></a><span class="sd">        dict: A dictionary with the keys ``n_total`` (total number of input</span>
-</span><span id="summarize-66"><a href="#summarize-66"><span class="linenos">66</span></a><span class="sd">        values), ``n_valid`` (number of finite values), and ``mean_ndvi``</span>
-</span><span id="summarize-67"><a href="#summarize-67"><span class="linenos">67</span></a><span class="sd">        (mean of the finite values, or ``None`` when there are no valid</span>
-</span><span id="summarize-68"><a href="#summarize-68"><span class="linenos">68</span></a><span class="sd">        values).</span>
-</span><span id="summarize-69"><a href="#summarize-69"><span class="linenos">69</span></a>
-</span><span id="summarize-70"><a href="#summarize-70"><span class="linenos">70</span></a><span class="sd">    Raises:</span>
-</span><span id="summarize-71"><a href="#summarize-71"><span class="linenos">71</span></a><span class="sd">        ValueError: If ``values`` is not one-dimensional.</span>
-</span><span id="summarize-72"><a href="#summarize-72"><span class="linenos">72</span></a><span class="sd">    """</span>
-</span><span id="summarize-73"><a href="#summarize-73"><span class="linenos">73</span></a>    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-</span><span id="summarize-74"><a href="#summarize-74"><span class="linenos">74</span></a>    <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-</span><span id="summarize-75"><a href="#summarize-75"><span class="linenos">75</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"values must be 1-D"</span><span class="p">)</span>
-</span><span id="summarize-76"><a href="#summarize-76"><span class="linenos">76</span></a>    <span class="c1"># Supplied boundary: the extracted loop works with ordinary Python numbers.</span>
-</span><span id="summarize-77"><a href="#summarize-77"><span class="linenos">77</span></a>    <span class="n">values</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
-</span><span id="summarize-78"><a href="#summarize-78"><span class="linenos">78</span></a>    <span class="c1"># Move the finite-value loop and summary calculations here.</span>
-</span><span id="summarize-79"><a href="#summarize-79"><span class="linenos">79</span></a>    <span class="c1"># Return n_total, n_valid, and mean_ndvi in a dictionary.</span>
-</span><span id="summarize-80"><a href="#summarize-80"><span class="linenos">80</span></a>    <span class="c1"># Use None for an empty mean so the supplied CLI can reject that analysis.</span>
-</span><span id="summarize-81"><a href="#summarize-81"><span class="linenos">81</span></a>    <span class="n">valid_values</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="summarize-82"><a href="#summarize-82"><span class="linenos">82</span></a>    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
-</span><span id="summarize-83"><a href="#summarize-83"><span class="linenos">83</span></a>        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
-</span><span id="summarize-84"><a href="#summarize-84"><span class="linenos">84</span></a>            <span class="n">valid_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-</span><span id="summarize-85"><a href="#summarize-85"><span class="linenos">85</span></a>
-</span><span id="summarize-86"><a href="#summarize-86"><span class="linenos">86</span></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">value</span> <span class="o">!=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">valid_values</span><span class="p">)</span>
-</span><span id="summarize-87"><a href="#summarize-87"><span class="linenos">87</span></a>    <span class="n">mean</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">valid_values</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">valid_values</span><span class="p">)</span>
-</span><span id="summarize-88"><a href="#summarize-88"><span class="linenos">88</span></a>
-</span><span id="summarize-89"><a href="#summarize-89"><span class="linenos">89</span></a>    <span class="nb">dict</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="summarize-90"><a href="#summarize-90"><span class="linenos">90</span></a>        <span class="s2">"n_total"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">),</span>
-</span><span id="summarize-91"><a href="#summarize-91"><span class="linenos">91</span></a>        <span class="s2">"n_valid"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
-</span><span id="summarize-92"><a href="#summarize-92"><span class="linenos">92</span></a>        <span class="s2">"mean_ndvi"</span><span class="p">:</span> <span class="n">mean</span><span class="p">,</span>
-</span><span id="summarize-93"><a href="#summarize-93"><span class="linenos">93</span></a>    <span class="p">}</span>
-</span><span id="summarize-94"><a href="#summarize-94"><span class="linenos">94</span></a>
-</span><span id="summarize-95"><a href="#summarize-95"><span class="linenos">95</span></a>    <span class="k">return</span> <span class="nb">dict</span>
-</span><span id="summarize-96"><a href="#summarize-96"><span class="linenos">96</span></a>
-</span><span id="summarize-97"><a href="#summarize-97"><span class="linenos">97</span></a>    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"Extract the summary from analysis.py"</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="summarize-71"><a href="#summarize-71"><span class="linenos"> 71</span></a><span class="k">def</span><span class="w"> </span><span class="nf">summarize</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+</span><span id="summarize-72"><a href="#summarize-72"><span class="linenos"> 72</span></a><span class="w">    </span><span class="sd">"""Summarize a sequence of NDVI values.</span>
+</span><span id="summarize-73"><a href="#summarize-73"><span class="linenos"> 73</span></a>
+</span><span id="summarize-74"><a href="#summarize-74"><span class="linenos"> 74</span></a><span class="sd">    Filters out non-finite values and computes the total count, the number</span>
+</span><span id="summarize-75"><a href="#summarize-75"><span class="linenos"> 75</span></a><span class="sd">    of valid values, and the mean of the valid values.</span>
+</span><span id="summarize-76"><a href="#summarize-76"><span class="linenos"> 76</span></a>
+</span><span id="summarize-77"><a href="#summarize-77"><span class="linenos"> 77</span></a><span class="sd">    Args:</span>
+</span><span id="summarize-78"><a href="#summarize-78"><span class="linenos"> 78</span></a><span class="sd">        values (array-like): One-dimensional sequence of numeric values.</span>
+</span><span id="summarize-79"><a href="#summarize-79"><span class="linenos"> 79</span></a>
+</span><span id="summarize-80"><a href="#summarize-80"><span class="linenos"> 80</span></a><span class="sd">    Returns:</span>
+</span><span id="summarize-81"><a href="#summarize-81"><span class="linenos"> 81</span></a><span class="sd">        dict: A dictionary with the keys ``n_total`` (total number of input</span>
+</span><span id="summarize-82"><a href="#summarize-82"><span class="linenos"> 82</span></a><span class="sd">        values), ``n_valid`` (number of finite values), and ``mean_ndvi``</span>
+</span><span id="summarize-83"><a href="#summarize-83"><span class="linenos"> 83</span></a><span class="sd">        (mean of the finite values, or ``None`` when there are no valid</span>
+</span><span id="summarize-84"><a href="#summarize-84"><span class="linenos"> 84</span></a><span class="sd">        values).</span>
+</span><span id="summarize-85"><a href="#summarize-85"><span class="linenos"> 85</span></a>
+</span><span id="summarize-86"><a href="#summarize-86"><span class="linenos"> 86</span></a><span class="sd">    Raises:</span>
+</span><span id="summarize-87"><a href="#summarize-87"><span class="linenos"> 87</span></a><span class="sd">        ValueError: If ``values`` is not one-dimensional.</span>
+</span><span id="summarize-88"><a href="#summarize-88"><span class="linenos"> 88</span></a><span class="sd">    """</span>
+</span><span id="summarize-89"><a href="#summarize-89"><span class="linenos"> 89</span></a>    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</span><span id="summarize-90"><a href="#summarize-90"><span class="linenos"> 90</span></a>    <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span id="summarize-91"><a href="#summarize-91"><span class="linenos"> 91</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"values must be 1-D"</span><span class="p">)</span>
+</span><span id="summarize-92"><a href="#summarize-92"><span class="linenos"> 92</span></a>    <span class="c1"># Supplied boundary: the extracted loop works with ordinary Python numbers.</span>
+</span><span id="summarize-93"><a href="#summarize-93"><span class="linenos"> 93</span></a>    <span class="n">values</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+</span><span id="summarize-94"><a href="#summarize-94"><span class="linenos"> 94</span></a>    <span class="c1"># Move the finite-value loop and summary calculations here.</span>
+</span><span id="summarize-95"><a href="#summarize-95"><span class="linenos"> 95</span></a>    <span class="c1"># Return n_total, n_valid, and mean_ndvi in a dictionary.</span>
+</span><span id="summarize-96"><a href="#summarize-96"><span class="linenos"> 96</span></a>    <span class="c1"># Use None for an empty mean so the supplied CLI can reject that analysis.</span>
+</span><span id="summarize-97"><a href="#summarize-97"><span class="linenos"> 97</span></a>    <span class="n">valid_values</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="summarize-98"><a href="#summarize-98"><span class="linenos"> 98</span></a>    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+</span><span id="summarize-99"><a href="#summarize-99"><span class="linenos"> 99</span></a>        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+</span><span id="summarize-100"><a href="#summarize-100"><span class="linenos">100</span></a>            <span class="n">valid_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+</span><span id="summarize-101"><a href="#summarize-101"><span class="linenos">101</span></a>
+</span><span id="summarize-102"><a href="#summarize-102"><span class="linenos">102</span></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">value</span> <span class="o">!=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">valid_values</span><span class="p">)</span>
+</span><span id="summarize-103"><a href="#summarize-103"><span class="linenos">103</span></a>    <span class="n">mean</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">valid_values</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">valid_values</span><span class="p">)</span>
+</span><span id="summarize-104"><a href="#summarize-104"><span class="linenos">104</span></a>
+</span><span id="summarize-105"><a href="#summarize-105"><span class="linenos">105</span></a>    <span class="nb">dict</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="summarize-106"><a href="#summarize-106"><span class="linenos">106</span></a>        <span class="s2">"n_total"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">),</span>
+</span><span id="summarize-107"><a href="#summarize-107"><span class="linenos">107</span></a>        <span class="s2">"n_valid"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
+</span><span id="summarize-108"><a href="#summarize-108"><span class="linenos">108</span></a>        <span class="s2">"mean_ndvi"</span><span class="p">:</span> <span class="n">mean</span><span class="p">,</span>
+</span><span id="summarize-109"><a href="#summarize-109"><span class="linenos">109</span></a>    <span class="p">}</span>
+</span><span id="summarize-110"><a href="#summarize-110"><span class="linenos">110</span></a>
+</span><span id="summarize-111"><a href="#summarize-111"><span class="linenos">111</span></a>    <span class="k">return</span> <span class="nb">dict</span>
+</span><span id="summarize-112"><a href="#summarize-112"><span class="linenos">112</span></a>
+</span><span id="summarize-113"><a href="#summarize-113"><span class="linenos">113</span></a>    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"Extract the summary from analysis.py"</span><span class="p">)</span>
 </span></pre></div>
 
 

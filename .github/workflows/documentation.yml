@@ -29,7 +29,8 @@ jobs:
           python-version: "3.12"
 
       - name: Build documentation
-        run: uv run --locked pdoc fieldcheck -o api-docs
+        run: >-
+          uv run --locked pdoc fieldcheck -o api-docs
 
       - uses: actions/configure-pages@v5
 
