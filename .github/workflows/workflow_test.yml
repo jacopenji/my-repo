@@ -13,8 +13,3 @@ jobs:
           python-version: "3.12"
       - run: >-
           uv run --locked pytest -q
-  docs:
-    runs-on: ubuntu-latest
-    steps:
-      - run: >-
-          uv run --locked pdoc -o docs fieldcheck
